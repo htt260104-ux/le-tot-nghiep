@@ -184,6 +184,9 @@ body {
 
 .thanks p { max-width: 62ch; margin: 0; }
 .thanks .shout { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--mark); letter-spacing: .02em; }
+.secret { border: 1.5px dashed var(--mark); padding: 18px; display: grid; gap: 10px; justify-items: start; max-width: 62ch; }
+.secret-to { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--mark); }
+#sig { cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
 .sign { font-family: var(--font-display); font-size: 1.6rem; color: var(--mark); font-weight: 600; }
 
 /* Title block, the corner stamp of every drawing */
@@ -349,7 +352,13 @@ body {
       <p>Cảm ơn mấy đứa bạn cấp ba (em Thy, em Hoa), tụi mày lầy vl.</p>
       <p>Và cả những người bạn tớ đã gặp trong cuộc đời mình, cảm ơn các bạn đã và đang là những kỷ niệm đẹp trong tớ!</p>
       <p>Tấm bằng này mang tên tớ, nhưng là công của tất cả. Hẹn gặp mọi người hôm ấy.</p>
-      <span class="sign">Hồ Thanh Tùng</span>
+      <span class="sign" id="sig">Hồ Thanh Tùng</span>
+      <div class="secret" id="secret" hidden>
+        <p class="secret-to">Gửi TTTT,</p>
+        <p>Bốn năm có rất nhiều đêm anh cày đồ án tới sáng, và luôn có một người kiên nhẫn chờ tin nhắn "anh xong rồi". Cảm ơn em đã ở cạnh anh lúc mệt nhất, lúc vui nhất, và cả lúc anh khó chịu nhất.</p>
+        <p>Ngày nhận bằng, người anh muốn thấy đầu tiên khi bước xuống là em.</p>
+        <button class="btn ghost" id="secret-close" type="button">Đóng</button>
+      </div>
     </section>
 
     <footer class="titleblock" aria-label="Khung tên bản vẽ">
@@ -481,6 +490,17 @@ function tick() {
   return true;
 }
 if (tick()) setInterval(tick, 1000);
+
+(() => {
+  const sig = document.getElementById("sig"), box = document.getElementById("secret");
+  let taps = 0, timer = null;
+  sig.addEventListener("click", () => {
+    taps += 1; clearTimeout(timer);
+    timer = setTimeout(() => { taps = 0; }, 1200);
+    if (taps >= 3) { taps = 0; box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+  document.getElementById("secret-close").addEventListener("click", () => { box.hidden = true; });
+})();
 </script>
 
 </body>
