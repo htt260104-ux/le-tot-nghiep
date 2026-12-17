@@ -137,7 +137,16 @@ body {
 .gallery .hatch.big { aspect-ratio: 4 / 5; max-width: 100%; }
 .gallery .hatch.small { min-height: 120px; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; border: 1.5px solid var(--line-dim); display: block; }
-.map { min-height: 200px; }
+.mapwrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border: 1.5px solid var(--line-dim); }
+.mapframe { position: relative; aspect-ratio: 16 / 10; max-width: 100%; background: var(--paper-deep); }
+.mapframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.75) contrast(1.05); }
+.mapinfo { padding: 18px; display: grid; gap: 14px; align-content: start; border-left: 1px solid var(--line-dim); }
+.mapinfo .value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
+.mapinfo .addr { color: var(--line-dim); font-size: .95rem; }
+@media (max-width: 640px) {
+  .mapwrap { grid-template-columns: 1fr; }
+  .mapinfo { border-left: 0; border-top: 1px solid var(--line-dim); }
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -267,9 +276,16 @@ body {
         <div class="bubble" aria-hidden="true"><span>4</span><small>TN</small></div>
         <div><h2 id="h-map">Bản đồ</h2><div class="label">Chi tiết 4 · Đường đến</div></div>
       </div>
-      <div class="hatch map"><span id="map-text">Vị trí trên bản đồ sẽ được cập nhật</span></div>
-      <div class="row">
-        <a class="btn ghost" id="map-btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Mở Google Maps</a>
+      <div class="mapwrap">
+        <div class="mapframe">
+          <iframe id="map-embed" title="Bản đồ đến Hội trường lớn HCMUTE" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+K%E1%BB%B9+thu%E1%BA%ADt+TP.HCM+1+V%C3%B5+V%C4%83n+Ng%C3%A2n+Th%E1%BB%A7+%C4%90%E1%BB%A9c&z=16&hl=vi&output=embed"></iframe>
+        </div>
+        <div class="mapinfo">
+          <div><span class="label">Địa điểm</span><div class="value" id="map-text">Hội trường lớn, HCMUTE</div></div>
+          <div><span class="label">Địa chỉ</span><div class="addr">Số 1 Võ Văn Ngân, TP. Thủ Đức, TP. Hồ Chí Minh</div></div>
+          <a class="btn ghost" id="map-btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Chỉ đường</a>
+        </div>
       </div>
     </section>
 
@@ -353,7 +369,11 @@ const CONFIG = {
   mapUrl:    "https://www.google.com/maps/search/?api=1&query=H%E1%BB%99i+tr%C6%B0%E1%BB%9Dng+l%E1%BB%9Bn+HCMUTE+1+V%C3%B5+V%C4%83n+Ng%C3%A2n+Th%E1%BB%A7+%C4%90%E1%BB%A9c",            // link Google Maps của địa điểm (bắt đầu bằng https://)
   formAction: "https://docs.google.com/forms/d/e/1FAIpQLSeSvvX5RR9qvF1fIWAMl8B3yn45CX9zEV_5Th2zdEmxk7MjRA/formResponse",
   entries:   { name: "entry.1925674648", attend: "entry.502298246", msg: "entry.7055638" },
-  socials:   [],            // ví dụ: [{ label: "Facebook", url: "https://facebook.com/..." }]
+  socials:   [
+    { label: "Facebook",  url: "https://www.facebook.com/tung.187185" },
+    { label: "Instagram", url: "https://www.instagram.com/hthnhtun.g/" },
+    { label: "Zalo",      url: "https://zalo.me/0793663338" }
+  ],            // ví dụ: [{ label: "Facebook", url: "https://facebook.com/..." }]
   phone:     "0793 663 338",            // ví dụ: "0901 234 567"
   photos:    []             // ảnh: gửi ảnh cho Claude để nhúng vào trang
 };
@@ -378,7 +398,8 @@ function linkBtn(id, url) {
   if (url && /^https:\/\//.test(url)) { a.href = url; a.removeAttribute("aria-disabled"); return true; }
   a.removeAttribute("href"); return false;
 }
-if (linkBtn("map-btn", CONFIG.mapUrl)) document.getElementById("map-text").textContent = CONFIG.placeText || "Bấm nút bên dưới để xem đường đi";
+linkBtn("map-btn", CONFIG.mapUrl);
+if (CONFIG.placeText) document.getElementById("map-text").textContent = CONFIG.placeText;
 CONFIG.socials.forEach(x => {
   if (!x || !/^https:\/\//.test(x.url)) return;
   const a = document.createElement("a");
