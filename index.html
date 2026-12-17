@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lễ tốt nghiệp Hồ Thanh Tùng</title>
+<meta property="og:title" content="Lễ tốt nghiệp Hồ Thanh Tùng">
+<meta name="description" content="Thư mời dự lễ tốt nghiệp kỹ sư của Hồ Thanh Tùng, HCMUTE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap&subset=vietnamese">
+<style>
+/* Layout: one blueprint drawing sheet, sections read like numbered details on a construction drawing, title block at the foot */
+:root {
+  --paper: #0d3460;        /* blueprint ground */
+  --paper-deep: #0a2a4e;   /* panels */
+  --line: #cfe3f7;         /* main line work / text */
+  --line-dim: #8fb3d6;     /* secondary text */
+  --grid: rgba(207, 227, 247, .08);
+  --grid-strong: rgba(207, 227, 247, .16);
+  --mark: #ffd166;         /* redline highlight, used sparingly */
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  color: var(--line);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.frame {
+  border: 2px solid var(--line);
+  outline: 1px solid var(--line-dim);
+  outline-offset: 5px;
+  margin: 6px;
+  display: grid;
+}
+.mono { font-family: var(--font-mono); }
+.label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--line-dim);
+}
+
+/* Hero */
+.hero { padding: 40px 28px 36px; border-bottom: 1px solid var(--line-dim); display: grid; gap: 18px; position: relative; }
+.hero .label { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 9vw, 5.4rem);
+  line-height: 1.15;
+  padding-top: .12em;
+  letter-spacing: .02em;
+  margin: 8px 0 0;
+  text-wrap: balance;
+}
+.hero .name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  color: var(--mark);
+  line-height: 1.2;
+  margin: 0;
+}
+.dim { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; color: var(--line-dim); }
+.dim .bar { height: 1px; background: var(--line-dim); position: relative; }
+.dim .bar::before, .dim .bar::after { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: var(--line-dim); }
+.dim .bar::before { left: 0; } .dim .bar::after { right: 0; }
+.hero .meta { display: grid; gap: 4px; font-size: 1.02rem; max-width: 60ch; }
+.hero .meta strong { font-weight: 600; }
+.invite-text { max-width: 60ch; color: var(--line); margin: 6px 0 0; }
+
+/* Sections as drawing details */
+.detail { padding: 28px; border-bottom: 1px solid var(--line-dim); display: grid; gap: 16px; }
+.detail-head { display: flex; align-items: center; gap: 14px; }
+.bubble {
+  flex: none; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-mono); font-size: .9rem;
+  position: relative;
+}
+.bubble::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 1px; background: var(--line); opacity: .5; }
+.bubble span { transform: translateY(-9px); font-size: .7rem; }
+.bubble small { position: absolute; bottom: 5px; font-size: .58rem; color: var(--line-dim); }
+.detail h2 {
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase;
+  font-size: 1.7rem; letter-spacing: .04em; margin: 0; line-height: 1.1;
+}
+.detail h2 + .label { margin-top: 2px; }
+
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-dim); }
+.spec { padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.spec + .spec { border-left: 1px solid var(--line-dim); }
+.spec .value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+.pending { color: var(--mark); font-family: var(--font-mono); font-size: .95rem; font-weight: 500; }
+
+.countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cd { border: 1px dashed var(--line-dim); padding: 14px 8px; text-align: center; display: grid; gap: 2px; }
+.cd b { font-family: var(--font-display); font-size: clamp(2rem, 7vw, 3rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.note { color: var(--line-dim); font-size: .92rem; margin: 0; max-width: 62ch; }
+
+.hatch {
+  border: 1.5px solid var(--line-dim);
+  background-image: repeating-linear-gradient(45deg, transparent 0 10px, var(--grid-strong) 10px 11px);
+  display: grid; place-items: center; text-align: center; padding: 16px;
+  color: var(--line-dim); font-family: var(--font-mono); font-size: .85rem;
+  position: relative;
+}
+.hatch::before, .hatch::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - .5px), var(--grid-strong) 50%, transparent calc(50% + .5px)); }
+.hatch::after { background: linear-gradient(to top left, transparent calc(50% - .5px), var(--grid-strong) 50%, transparent calc(50% + .5px)); }
+.hatch span { position: relative; z-index: 1; background: var(--paper); padding: 4px 10px; }
+.gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.gallery .stack { display: grid; gap: 10px; }
+.gallery .hatch.big { aspect-ratio: 4 / 5; max-width: 100%; }
+.gallery .hatch.small { min-height: 120px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; border: 1.5px solid var(--line-dim); display: block; }
+.map { min-height: 200px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase;
+  padding: 12px 22px; border: 1.5px solid var(--mark); color: var(--paper); background: var(--mark);
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--line); border-color: var(--line); }
+.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.btn:focus-visible, button:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.checklist li::before { content: "□"; font-family: var(--font-mono); color: var(--line-dim); }
+
+.rsvp { display: grid; gap: 16px; max-width: 560px; }
+.field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field label, .field legend { font-weight: 600; padding: 0; }
+.req { color: var(--mark); }
+.rsvp input[type="text"], .rsvp textarea {
+  width: 100%; font: inherit; color: var(--line); background: var(--paper-deep);
+  border: 1.5px solid var(--line-dim); padding: 10px 12px; border-radius: 0;
+}
+.rsvp input[type="text"]:focus-visible, .rsvp textarea:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-color: var(--line); }
+.choices { display: grid; gap: 8px; }
+.field .choice { display: flex; gap: 10px; align-items: center; border: 1px dashed var(--line-dim); padding: 10px 12px; cursor: pointer; font-weight: 400; }
+.choice input { accent-color: var(--mark); width: 18px; height: 18px; margin: 0; }
+.choice:has(input:checked) { border-style: solid; border-color: var(--mark); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.sent { display: grid; gap: 10px; justify-items: start; }
+.sent p { margin: 0; }
+.phone { font-family: var(--font-mono); font-size: 1.2rem; user-select: all; }
+
+.thanks p { max-width: 62ch; margin: 0; }
+.sign { font-family: var(--font-display); font-size: 1.6rem; color: var(--mark); font-weight: 600; }
+
+/* Title block, the corner stamp of every drawing */
+.titleblock { display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: .82rem; }
+.titleblock > div { padding: 10px 14px; border-right: 1px solid var(--line-dim); border-top: 1px solid var(--line-dim); display: grid; gap: 2px; min-width: 0; }
+.titleblock > div:nth-child(3n) { border-right: 0; }
+.titleblock > div:nth-child(-n+3) { border-top: 0; }
+.titleblock .v { font-family: var(--font-mono); color: var(--line); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .hero, .detail { padding: 22px 16px; }
+  .specs { grid-template-columns: 1fr; }
+  .spec + .spec { border-left: 0; border-top: 1px solid var(--line-dim); }
+  .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: 1fr; }
+  .gallery .stack { grid-template-columns: 1fr 1fr; }
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock > div { border-right: 1px solid var(--line-dim) !important; border-top: 1px solid var(--line-dim) !important; }
+  .titleblock > div:nth-child(2n) { border-right: 0 !important; }
+  .titleblock > div:nth-child(-n+2) { border-top: 0 !important; }
+  .titleblock > div:first-child { grid-column: 1 / -1; border-right: 0 !important; }
+  .titleblock > div:nth-child(2) { border-top: 1px solid var(--line-dim) !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .name { animation: draw .9s ease-out both; }
+  .hero .name { animation-delay: .15s; }
+  @keyframes draw { from { clip-path: inset(-.5em 100% -.5em 0); } to { clip-path: inset(-.5em 0 -.5em 0); } }
+}
+</style>
+</head>
+<body>
+
+
+<main class="sheet">
+  <div class="frame">
+
+    <header class="hero">
+      <div class="label"><span>Bản vẽ số TN-01</span><span>Thư mời</span></div>
+      <h1>Lễ tốt nghiệp</h1>
+      <div class="dim label" aria-hidden="true"><span>A</span><div class="bar"></div><span>B</span></div>
+      <p class="name" id="grad-name">Hồ Thanh Tùng</p>
+      <div class="meta">
+        <span>Kỹ sư ngành <strong id="major">Công nghệ Kỹ thuật Công trình Xây dựng</strong></span>
+        <span id="school">Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCMUTE)</span>
+      </div>
+      <p class="invite-text">Bốn năm trước, tớ vào trường chẳng biết gì về bê tông, cốt thép. Giờ tớ sắp cầm tấm bằng kỹ sư. Đi qua những đêm cày đồ án, những ngày nắng gắt ngoài công trường, có lúc muốn buông nhưng vẫn trụ được, vì có mọi người. Ngày tốt nghiệp sẽ trọn vẹn hơn nhiều nếu có bạn đứng cạnh, cùng tớ chụp một tấm ảnh thật đẹp.</p>
+    </header>
+
+    <section class="detail" aria-labelledby="h-info">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>1</span><small>TN</small></div>
+        <div><h2 id="h-info">Thông tin buổi lễ</h2><div class="label">Chi tiết 1 · Thời gian và địa điểm</div></div>
+      </div>
+      <div class="specs">
+        <div class="spec"><span class="label">Ngày</span><span class="value" id="v-date"></span></div>
+        <div class="spec"><span class="label">Giờ</span><span class="value" id="v-time"></span></div>
+        <div class="spec"><span class="label">Địa điểm</span><span class="value" id="v-place"></span></div>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="h-cd">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>2</span><small>TN</small></div>
+        <div><h2 id="h-cd">Đếm ngược</h2><div class="label">Chi tiết 2 · Đến ngày lễ</div></div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="cd"><b id="cd-d">--</b><span class="label">Ngày</span></div>
+        <div class="cd"><b id="cd-h">--</b><span class="label">Giờ</span></div>
+        <div class="cd"><b id="cd-m">--</b><span class="label">Phút</span></div>
+        <div class="cd"><b id="cd-s">--</b><span class="label">Giây</span></div>
+      </div>
+      <p class="note" id="cd-note"></p>
+    </section>
+
+    <section class="detail" aria-labelledby="h-photo">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>3</span><small>TN</small></div>
+        <div><h2 id="h-photo">Hình ảnh</h2><div class="label">Chi tiết 3 · Kỷ niệm</div></div>
+      </div>
+      <div class="gallery" id="gallery">
+        <div class="hatch big"><span>Ảnh chính · sẽ cập nhật</span></div>
+        <div class="stack">
+          <div class="hatch small"><span>Ảnh 2</span></div>
+          <div class="hatch small"><span>Ảnh 3</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="h-map">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>4</span><small>TN</small></div>
+        <div><h2 id="h-map">Bản đồ</h2><div class="label">Chi tiết 4 · Đường đến</div></div>
+      </div>
+      <div class="hatch map"><span id="map-text">Vị trí trên bản đồ sẽ được cập nhật</span></div>
+      <div class="row">
+        <a class="btn ghost" id="map-btn" href="#" target="_blank" rel="noopener" aria-disabled="true">Mở Google Maps</a>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="h-rsvp" id="xac-nhan">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>5</span><small>TN</small></div>
+        <div><h2 id="h-rsvp">Xác nhận tham dự</h2><div class="label">Chi tiết 5 · Để tớ chuẩn bị chu đáo</div></div>
+      </div>
+      <form id="rsvp-form" class="rsvp" novalidate>
+        <div class="field">
+          <label for="f-name">Họ và tên <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <fieldset class="field">
+          <legend>Bạn sẽ tham dự chứ nhè? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attend" id="f-yes" value="Tại sao không nhè" required><span>Tại sao không nhè</span></label>
+            <label class="choice"><input type="radio" name="attend" id="f-no" value="Tiếc quá bận mất tiêu..."><span>Tiếc quá bận mất tiêu...</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-msg">Vậy có nhắn nhủ gì hông nhè?</label>
+          <textarea id="f-msg" name="msg" rows="4" maxlength="2000"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn" id="f-submit" type="submit">Gửi xác nhận</button>
+        </div>
+        <p class="note" id="f-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="sent" id="rsvp-done" hidden>
+        <p class="sign" id="done-title">Tớ nhận được rồi!</p>
+        <p class="note" id="done-text"></p>
+        <button class="btn ghost" id="f-again" type="button">Gửi thêm cho người khác</button>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="h-contact">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>6</span><small>TN</small></div>
+        <div><h2 id="h-contact">Liên hệ</h2><div class="label">Chi tiết 6 · Khi cần hỏi đường</div></div>
+      </div>
+      <div class="row">
+        <span class="phone" id="phone"></span>
+        <button class="btn ghost" id="copy-phone" type="button" hidden>Sao chép số</button>
+      </div>
+      <div class="row" id="socials"></div>
+    </section>
+
+    <section class="detail thanks" aria-labelledby="h-thanks">
+      <div class="detail-head">
+        <div class="bubble" aria-hidden="true"><span>7</span><small>TN</small></div>
+        <div><h2 id="h-thanks">Lời cảm ơn</h2><div class="label">Chi tiết 7 · Nghiệm thu</div></div>
+      </div>
+      <p>Bốn năm, đủ để tớ quen với mùi bụi xi măng ngoài công trường và cảm giác sửa một bản vẽ đến lần thứ năm.</p>
+      <p>Cảm ơn ba mẹ, luôn đứng phía sau và tin con. Cảm ơn anh chị em trong nhà, lúc nào cũng chống lưng cho tớ. Cảm ơn thầy cô đã dạy tớ làm nghề cho đàng hoàng.</p>
+      <p>Cảm ơn anh em cùng lớp đã cùng tớ cày đồ án xuyên đêm. Cảm ơn đội tuyển bóng rổ UTE, những trận đấu trên sân là chỗ tớ xả hết áp lực. Và cảm ơn những người bạn cấp 3, mỗi đứa một ngả mà vẫn chơi với nhau đến giờ. Cả những người bạn mình đã gặp, cảm ơn các bạn đã là những kỉ niệm đẹp trong mình.</p>
+      <p>Tấm bằng này mang tên tớ, nhưng là công của tất cả. Hẹn gặp mọi người hôm ấy.</p>
+      <span class="sign">Hồ Thanh Tùng</span>
+    </section>
+
+    <footer class="titleblock" aria-label="Khung tên bản vẽ">
+      <div><span class="label">Công trình</span><span class="v">Lễ tốt nghiệp kỹ sư xây dựng</span></div>
+      <div><span class="label">Tỷ lệ</span><span class="v">1 : 1</span></div>
+      <div><span class="label">Bản vẽ</span><span class="v">TN-01</span></div>
+      <div><span class="label">Người thực hiện</span><span class="v">Hồ Thanh Tùng</span></div>
+      <div><span class="label">Đơn vị</span><span class="v">HCMUTE</span></div>
+      <div><span class="label">Trạng thái</span><span class="v" id="tb-status">Chờ cập nhật</span></div>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+/* ======== THÔNG TIN CẦN CẬP NHẬT ========
+   Chỉ cần sửa các dòng bên dưới. Để trống ("") nghĩa là "Sẽ cập nhật". */
+const CONFIG = {
+  dateText:  "",            // ví dụ: "Thứ Bảy, 18/07/2027"
+  timeText:  "",            // ví dụ: "08:00 sáng"
+  placeText: "Hội trường lớn, HCMUTE",            // ví dụ: "Hội trường A, HCMUTE, 1 Võ Văn Ngân, Thủ Đức"
+  eventISO:  "",            // ngày giờ dùng cho đếm ngược, ví dụ: "2027-07-18T08:00:00+07:00"
+  mapUrl:    "https://www.google.com/maps/search/?api=1&query=H%E1%BB%99i+tr%C6%B0%E1%BB%9Dng+l%E1%BB%9Bn+HCMUTE+1+V%C3%B5+V%C4%83n+Ng%C3%A2n+Th%E1%BB%A7+%C4%90%E1%BB%A9c",            // link Google Maps của địa điểm (bắt đầu bằng https://)
+  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSeSvvX5RR9qvF1fIWAMl8B3yn45CX9zEV_5Th2zdEmxk7MjRA/formResponse",
+  entries:   { name: "entry.1925674648", attend: "entry.502298246", msg: "entry.7055638" },
+  socials:   [],            // ví dụ: [{ label: "Facebook", url: "https://facebook.com/..." }]
+  phone:     "0793 663 338",            // ví dụ: "0901 234 567"
+  photos:    []             // ảnh: gửi ảnh cho Claude để nhúng vào trang
+};
+/* ======================================== */
+
+const PENDING = "Sẽ cập nhật";
+function setVal(id, v) {
+  const el = document.getElementById(id);
+  if (v) { el.textContent = v; el.classList.remove("pending"); }
+  else { el.textContent = PENDING; el.classList.add("pending"); }
+}
+setVal("v-date", CONFIG.dateText);
+setVal("v-time", CONFIG.timeText);
+setVal("v-place", CONFIG.placeText);
+setVal("phone", CONFIG.phone);
+
+const allSet = CONFIG.dateText && CONFIG.timeText && CONFIG.placeText;
+document.getElementById("tb-status").textContent = allSet ? "Đã chốt" : "Chờ cập nhật";
+
+function linkBtn(id, url) {
+  const a = document.getElementById(id);
+  if (url && /^https:\/\//.test(url)) { a.href = url; a.removeAttribute("aria-disabled"); return true; }
+  a.removeAttribute("href"); return false;
+}
+if (linkBtn("map-btn", CONFIG.mapUrl)) document.getElementById("map-text").textContent = CONFIG.placeText || "Bấm nút bên dưới để xem đường đi";
+CONFIG.socials.forEach(x => {
+  if (!x || !/^https:\/\//.test(x.url)) return;
+  const a = document.createElement("a");
+  a.className = "btn ghost"; a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = x.label;
+  document.getElementById("socials").appendChild(a);
+});
+
+const form = document.getElementById("rsvp-form");
+const statusEl = document.getElementById("f-status");
+const done = document.getElementById("rsvp-done");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = form.name.value.trim();
+  const attend = (form.querySelector('input[name="attend"]:checked') || {}).value;
+  if (!name) { statusEl.textContent = "Bạn điền tên giúp tớ nhé."; form.name.focus(); return; }
+  if (!attend) { statusEl.textContent = "Bạn chọn có đến hay không giúp tớ nhé."; document.getElementById("f-yes").focus(); return; }
+  const btn = document.getElementById("f-submit");
+  btn.disabled = true; btn.textContent = "Đang gửi..."; statusEl.textContent = "";
+  const body = new URLSearchParams();
+  body.append(CONFIG.entries.name, name);
+  body.append(CONFIG.entries.attend, attend);
+  body.append(CONFIG.entries.msg, form.msg.value.trim());
+  try {
+    await fetch(CONFIG.formAction, { method: "POST", mode: "no-cors", body });
+    form.hidden = true; done.hidden = false;
+    document.getElementById("done-text").textContent = attend === "Tại sao không nhè"
+      ? "Cảm ơn " + name + " nhé. Hẹn gặp bạn ở hội trường!"
+      : "Cảm ơn " + name + " đã báo tớ. Tiếc thật, nhưng tớ hiểu mà.";
+  } catch (err) {
+    statusEl.textContent = "Chưa gửi được, có thể do mạng. Bạn thử lại sau ít phút nhé.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Gửi xác nhận";
+  }
+});
+document.getElementById("f-again").addEventListener("click", () => {
+  form.reset(); done.hidden = true; form.hidden = false; form.name.focus();
+});
+
+if (CONFIG.phone) {
+  const b = document.getElementById("copy-phone");
+  b.hidden = false;
+  b.addEventListener("click", () => {
+    const done = () => { b.textContent = "Đã sao chép"; setTimeout(() => b.textContent = "Sao chép số", 1800); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("phone")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(CONFIG.phone).then(done, fallback); } catch (e) { fallback(); }
+  });
+}
+
+if (CONFIG.photos.length) {
+  const g = document.getElementById("gallery");
+  const cells = g.querySelectorAll(".hatch");
+  CONFIG.photos.slice(0, cells.length).forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src; img.alt = "Ảnh tốt nghiệp " + (i + 1);
+    cells[i].replaceWith(img);
+  });
+}
+
+const note = document.getElementById("cd-note");
+const target = CONFIG.eventISO ? new Date(CONFIG.eventISO) : null;
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  if (!target || isNaN(target)) { note.textContent = "Đồng hồ sẽ bắt đầu chạy khi có ngày giờ chính thức."; return false; }
+  let ms = target - Date.now();
+  if (ms <= 0) { ["d","h","m","s"].forEach(k => document.getElementById("cd-" + k).textContent = "00"); note.textContent = "Buổi lễ đã diễn ra. Cảm ơn bạn đã đến chung vui!"; return false; }
+  const s = Math.floor(ms / 1000);
+  document.getElementById("cd-d").textContent = Math.floor(s / 86400);
+  document.getElementById("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById("cd-s").textContent = pad(s % 60);
+  note.textContent = "";
+  return true;
+}
+if (tick()) setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
