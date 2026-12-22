@@ -136,7 +136,9 @@ body {
 .gallery .stack { display: grid; gap: 10px; }
 .gallery .hatch.big { aspect-ratio: 4 / 5; max-width: 100%; }
 .gallery .hatch.small { min-height: 120px; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; border: 1.5px solid var(--line-dim); display: block; }
+.gallery img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border: 1.5px solid var(--line-dim); display: block; background: var(--paper-deep); }
+.gallery > img { aspect-ratio: 4 / 5; max-width: 100%; }
+.gallery .stack { grid-template-rows: 1fr 1fr; min-height: 0; }
 .mapwrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border: 1.5px solid var(--line-dim); }
 .mapframe { position: relative; aspect-ratio: 16 / 10; max-width: 100%; background: var(--paper-deep); }
 .mapframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.75) contrast(1.05); }
@@ -202,7 +204,8 @@ body {
   .spec + .spec { border-left: 0; border-top: 1px solid var(--line-dim); }
   .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: 1fr; }
-  .gallery .stack { grid-template-columns: 1fr 1fr; }
+  .gallery .stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery .stack img { aspect-ratio: 1 / 1; height: auto; }
   .titleblock { grid-template-columns: 1fr 1fr; }
   .titleblock > div { border-right: 1px solid var(--line-dim) !important; border-top: 1px solid var(--line-dim) !important; }
   .titleblock > div:nth-child(2n) { border-right: 0 !important; }
@@ -377,10 +380,10 @@ body {
 /* ======== THÔNG TIN CẦN CẬP NHẬT ========
    Chỉ cần sửa các dòng bên dưới. Để trống ("") nghĩa là "Sẽ cập nhật". */
 const CONFIG = {
-  dateText:  "",            // ví dụ: "Thứ Bảy, 18/07/2027"
-  timeText:  "",            // ví dụ: "08:00 sáng"
+  dateText:  "Chủ nhật, 10/01/2027",            // ví dụ: "Thứ Bảy, 18/07/2027"
+  timeText:  "11:00 sáng",            // ví dụ: "08:00 sáng"
   placeText: "Hội trường lớn, HCMUTE",            // ví dụ: "Hội trường A, HCMUTE, 1 Võ Văn Ngân, Thủ Đức"
-  eventISO:  "",            // ngày giờ dùng cho đếm ngược, ví dụ: "2027-07-18T08:00:00+07:00"
+  eventISO:  "2027-01-10T11:00:00+07:00",            // ngày giờ dùng cho đếm ngược, ví dụ: "2027-07-18T08:00:00+07:00"
   mapUrl:    "https://www.google.com/maps/search/?api=1&query=H%E1%BB%99i+tr%C6%B0%E1%BB%9Dng+l%E1%BB%9Bn+HCMUTE+1+V%C3%B5+V%C4%83n+Ng%C3%A2n+Th%E1%BB%A7+%C4%90%E1%BB%A9c",            // link Google Maps của địa điểm (bắt đầu bằng https://)
   formAction: "https://docs.google.com/forms/d/e/1FAIpQLSeSvvX5RR9qvF1fIWAMl8B3yn45CX9zEV_5Th2zdEmxk7MjRA/formResponse",
   entries:   { name: "entry.1925674648", attend: "entry.502298246", msg: "entry.7055638" },
@@ -390,7 +393,11 @@ const CONFIG = {
     { label: "Zalo",      url: "https://zalo.me/0793663338" }
   ],            // ví dụ: [{ label: "Facebook", url: "https://facebook.com/..." }]
   phone:     "0793 663 338",            // ví dụ: "0901 234 567"
-  photos:    []             // ảnh: gửi ảnh cho Claude để nhúng vào trang
+  photos:    [
+    { src: "img/anh-2.jpg", pos: "50% 40%", alt: "Tùng mặc lễ phục cầm bằng trước toà nhà trung tâm HCMUTE" },
+    { src: "img/anh-1.jpg", pos: "50% 30%", alt: "Tùng mặc lễ phục trước bảng tên trường" },
+    { src: "img/anh-3.jpg", pos: "65% 70%", alt: "Tùng nằm tạo dáng cạnh bảng chữ HCM-UTE" }
+  ]             // ảnh: gửi ảnh cho Claude để nhúng vào trang
 };
 /* ======================================== */
 
@@ -467,9 +474,11 @@ if (CONFIG.phone) {
 if (CONFIG.photos.length) {
   const g = document.getElementById("gallery");
   const cells = g.querySelectorAll(".hatch");
-  CONFIG.photos.slice(0, cells.length).forEach((src, i) => {
+  CONFIG.photos.slice(0, cells.length).forEach((p, i) => {
     const img = document.createElement("img");
-    img.src = src; img.alt = "Ảnh tốt nghiệp " + (i + 1);
+    img.src = p.src; img.alt = p.alt || ("Ảnh tốt nghiệp " + (i + 1));
+    img.loading = i ? "lazy" : "eager";
+    if (p.pos) img.style.objectPosition = p.pos;
     cells[i].replaceWith(img);
   });
 }
